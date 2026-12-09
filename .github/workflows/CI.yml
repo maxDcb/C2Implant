@@ -99,7 +99,9 @@ jobs:
             -G "${{ matrix.cmake_generator }}" `
             -A "${{ matrix.cmake_platform }}" `
             "-DC2_BASE64_SOURCE_DIR=${{ github.workspace }}/thirdParty/base64" `
-            "-Dnlohmann_json_DIR=${{ github.workspace }}/${{ matrix.build_dir }}/conan/build/generators"
+            "-DCMAKE_PREFIX_PATH=${{ github.workspace }}/${{ matrix.build_dir }}/conan/build/generators" `
+            "-DC2_THIRD_PARTY_SOURCE_DIR=${{ github.workspace }}/thirdParty" `
+            "-DC2_DONUT_LIBRARY=${{ github.workspace }}/${{ matrix.build_dir }}/thirdParty/donut/lib/donut.lib"
 
       - name: Build local module contracts
         shell: pwsh
